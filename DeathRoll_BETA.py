@@ -5,8 +5,28 @@ print('==================')
 
 print('Welcome to DeathRoll whats in them pockets?')
 
-player1 = input('enter player 1: ')
-player2 = input('enter player 2: ')
+print('1 single player')
+print('2 multiplayer')
+
+game_mode = input('select game mode')
+while game_mode != '1' and game_mode != '2':
+    print('invalid game mode')
+    game_mode = input('select game mode')
+if game_mode == '1':
+    game_mode = 'singleplayer'
+    player1 = input('enter your name')
+    player2 = ('computer')
+
+elif game_mode == '2':
+    game_mode = 'multiplayer'
+    player1 = input('enter your name')
+    player2 = input('enter your name')
+
+else:
+    print('invalid game mode')
+
+
+print(f'{player1} VS {player2}')
 
 print(f'player 1: {player1} VS player 2: {player2}')
 print('Let the bet begin!')
@@ -18,7 +38,8 @@ while play_again:
 
     while starting_number > 1:
         print(f"{current_player}'s turn!")
-        input(f'{current_player} press enter to roll')
+        if game_mode == 'multiplayer' or current_player == player1:
+            input(f'{current_player} press enter to roll')
         roll = random.randint(1, starting_number)
         print(f'{current_player} rolled: {roll}')
 
@@ -42,6 +63,6 @@ while play_again:
     answer = input('would you like to roll again?[yes/no]' )
 
     if answer == 'yes':
-        play_again - True
+        play_again = True
     else:
         play_again = False

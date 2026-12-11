@@ -36,3 +36,11 @@ This is my first Python game, created while learning programming.
 ## Version
 
 Beta 1.0
+
+## What's New in v0.2.0
+
+- Single-player mode against the computer.
+- Automatic computer rolls.
+- Game mode selection menu.
+- Invalid game mode input protection.
+- Bug fixes and gameplay improvements.
